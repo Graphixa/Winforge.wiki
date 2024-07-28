@@ -1,5 +1,3 @@
-# WinForgeX Configuration Script Knowledge Base
-
 This page provides detailed information on the various configuration options available in the WinForgeX INI file.
 
 ## Table of Contents
