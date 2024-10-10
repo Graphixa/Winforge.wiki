@@ -1,6 +1,8 @@
 # WinForgeX INI Configuration Guide
 
-This page provides detailed information on the various configuration options available in the WinForgeX INI file.
+This page provides detailed information on the various configuration options available in the WinForgeX INI file. Each section includes examples and explanations for easy setup.
+
+---
 
 ## Table of Contents
 
@@ -10,7 +12,7 @@ This page provides detailed information on the various configuration options ava
 4. [Fonts](#fonts)
 5. [Google](#google)
 6. [Office](#office)
-7. [PowerSettings](#powersettings)
+7. [Power Settings](#power-settings)
 8. [Privacy](#privacy)
 9. [Registry Add](#registry-add)
 10. [Registry Remove](#registry-remove)
@@ -20,186 +22,280 @@ This page provides detailed information on the various configuration options ava
 14. [Taskbar](#taskbar)
 15. [Theme](#theme)
 16. [Tweaks](#tweaks)
-17. [WindowsUpdate](#windowsupdate)
+17. [Windows Update](#windows-update)
+
+---
 
 ## System
 
-- **ComputerName**: Desired computer name.
-  - Example: `"Test-Unit01"`
-- **Locale**: Locale code.
-  - Example: `"en-US"`
-  - [List of Locale Codes](https://docs.microsoft.com/en-us/bingmaps/rest-services/common-parameters-and-types/supported-culture-codes)
-- **Timezone**: Timezone ID.
-  - Example: `"Pacific Standard Time"`
-  - [List of Time Zones](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones)
-- **DisableOneDrive**: Disables OneDrive.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableCopilot**: Disables Windows Copilot.
-  - Options: `"TRUE"`, `"FALSE"`
+This section covers basic system configurations such as computer name, locale, and time zone.
+
+- **ComputerName**: Set the desired computer name.  
+  _Example_: `"Test-Unit01"`
+
+- **Locale**: Set the locale for the system.  
+  _Example_: `"en-US"`  
+  [List of Locale Codes](https://docs.microsoft.com/en-us/bingmaps/rest-services/common-parameters-and-types/supported-culture-codes)
+
+- **Timezone**: Specify the timezone ID.  
+  _Example_: `"Pacific Standard Time"`  
+  [List of Time Zones](https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/default-time-zones)
+
+- **DisableOneDrive**: Enable or disable OneDrive.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DisableCopilot**: Enable or disable Windows Copilot.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+---
 
 ## Activation
 
-- **ProductKey**: Windows product key for activation.
-  - Example: `"VK7JG-NPHTM-C97JM-9MPGT-3V66T"`
-- **Version**: Windows version for activation.
-  - Example: `"Pro"`
+Use this section to activate your version of Windows.
+
+- **ProductKey**: Your Windows product key for activation.  
+  _Example_: `"VK7JG-NPHTM-C97JM-9MPGT-3V66T"`
+
+- **Version**: The Windows version to activate.  
+  _Example_: `"Pro"`
+
+---
 
 ## Applications
 
-- **PackageManager**: Defines the package manager to use (`"Winget"` or `"Chocolatey"`).
-  - Example: `"Chocolatey"`
-- **ChocolateyApps**: Comma-separated list of Chocolatey applications to install.
-  - Example: `"NotepadPlusPlus,VLC,Steam,EpicGamesStore,Firefox"`
-- **WingetAppManifest**: Path or URL to a JSON app manifest for Winget. Applications listed in the manifest will be installed.
-  - Example: `"https://raw.githubusercontent.com/Graphixa/WinforgeX/main/appManifest.json"`
+This section configures which applications will be installed on the system.
+
+- **PackageManager**: Choose between `Winget` or `Chocolatey` to manage app installations.  
+  _Example_: `"Chocolatey"`
+
+- **ChocolateyApps**: Comma-separated list of apps to install via Chocolatey.  
+  _Example_: `"NotepadPlusPlus,VLC,Steam"`
+
+- **WingetAppManifest**: Provide a URL to the JSON manifest file for Winget.  
+  _Example_: `"https://example.com/appManifest.json"`
+
+---
 
 ## Fonts
 
-- **Fonts**: Comma-separated list of fonts to install from Google Fonts.
-  - Example: `"roboto,opensans,lato,firasans"`
+Install Google Fonts using this section.
+
+- **Fonts**: Comma-separated list of fonts to install.  
+  _Example_: `"roboto,opensans,lato"`
+
+---
 
 ## Google
 
-- **InstallGoogleDrive**: Whether to install Google Drive.
-  - Options: `"TRUE"`, `"FALSE"`
-- **InstallGoogleChrome**: Whether to install Google Chrome Enterprise.
-  - Options: `"TRUE"`, `"FALSE"`
-- **InstallGCPW**: Whether to install Google Credential Provider for Windows (GCPW).
-  - Options: `"TRUE"`, `"FALSE"`
-- **GCPW-EnrollmentToken**: GCPW enrollment token (required).
-  - Example: `"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"`
-- **DomainsAllowedToLogin**: Comma-separated list of domains allowed to log in.
-  - Example: `"example.com,acme.com"`
+Configure Google services like Google Drive, Chrome, and GCPW.
+
+- **InstallGoogleDrive**: Install Google Drive on the system.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **InstallGoogleChrome**: Install Google Chrome Enterprise.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **InstallGCPW**: Install Google Credential Provider for Windows.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **GCPW-EnrollmentToken**: Required token for GCPW enrollment.  
+  _Example_: `"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"`
+
+- **DomainsAllowedToLogin**: Comma-separated list of domains allowed to log in via GCPW.  
+  _Example_: `"example.com,acme.com"`
+
+---
 
 ## Office
 
-- **LicenseKey**: Office license key.
-  - Example: `"NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"`
-- **ProductID**: Office product ID.
-  - Examples:
-    - `"ProPlus2019Retail"`
-    - `"O365ProPlusRetail"`
-- **LanguageID**: Language ID.
-  - Example: `"en-US"`
-- **DisplayLevel**: Display level during installation.
-  - Options: `"Full"`, `"None"`
-- **SetupReboot**: Setup reboot option.
-  - Options: `"Never"`, `"Always"`, `"IfRequired"`
-- **Channel**: Update channel.
-  - Options:
-    - `"Current"`
-    - `"MonthlyEnterprise"`
-    - `"SemiAnnual"`
-    - `"SemiAnnualTargeted"`
-- **OfficeClientEdition**: Office client edition.
-  - Options: `"32"`, `"64"`
-- **UpdatesEnabled**: Enable or disable Office updates.
-  - Options: `"TRUE"`, `"FALSE"`
+Install and configure Microsoft Office.
 
-## PowerSettings
+- **LicenseKey**: Microsoft Office license key.  
+  _Example_: `"NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP"`
 
-- **PowerPlan**: Power plan to set.
-  - Example: `"High performance"`
-- **SleepTimeout**: Sleep timeout in minutes.
-  - Example: `"30"`
-- **HibernateTimeout**: Hibernate timeout in minutes.
-  - Example: `"60"`
+- **ProductID**: Set the Office product ID.  
+  _Examples_: `"ProPlus2019Retail"`, `"O365ProPlusRetail"`
+
+- **DisplayLevel**: Display level during installation.  
+  _Options_: `"Full"`, `"None"`
+
+- **OfficeClientEdition**: Set the Office client edition.  
+  _Options_: `"32"`, `"64"`
+
+---
+
+## Power Settings
+
+Control power settings such as power plans, sleep, and hibernate timeouts.
+
+- **PowerPlan**: Set the power plan.  
+  _Example_: `"High performance"`
+
+- **SleepTimeout**: Set the sleep timeout (in minutes).  
+  _Example_: `"30"`
+
+- **HibernateTimeout**: Set the hibernate timeout (in minutes).  
+  _Example_: `"60"`
+
+---
 
 ## Privacy
 
-- **DisablePersonalisedAdvertising**: Disable personalized advertising.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableStartMenuTracking**: Disable tracking of programs in the Start menu.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableActivityHistory**: Disable activity history tracking.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableClipboardDataCollection**: Disable clipboard data collection.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableStartMenuSuggestions**: Disable suggestions in the Start menu.
-  - Options: `"TRUE"`, `"FALSE"`
+Disable data collection features for enhanced privacy.
+
+- **DisablePersonalisedAdvertising**: Disable personalized ads.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DisableStartMenuTracking**: Disable Start Menu tracking.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DisableClipboardDataCollection**: Disable clipboard data collection.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+---
 
 ## Registry Add
 
-- **Path**: Registry key path where the value should be added.
-  - Example: `"HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"`
-- **Name**: Registry value name.
-  - Example: `"DisableLockScreenAppNotifications"`
-- **Type**: Registry value type.
-  - Options: `"String"`, `"DWord"`, `"Binary"`, `"MultiString"`, `"ExpandString"`, `"QWord"`
-- **Value**: Registry value data.
-  - Example: `"1"`
+Add custom registry entries.
+
+- **Path**: Registry key path where the value should be added.  
+  _Example_: `"HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"`
+
+- **Name**: Registry value name.  
+  _Example_: `"DisableLockScreenAppNotifications"`
+
+- **Type**: Registry value type.  
+  _Example_: `"DWord"`
+
+- **Value**: Registry value data.  
+  _Example_: `"1"`
+
+---
 
 ## Registry Remove
 
-- **Path**: Registry key path from which the value should be removed.
-  - Example: `"HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"`
-- **Name**: Registry value name.
-  - Example: `"DisableLockScreenAppNotifications"`
+Remove registry entries.
+
+- **Path**: Registry key path to remove.  
+  _Example_: `"HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"`
+
+- **Name**: Registry value name.  
+  _Example_: `"DisableLockScreenAppNotifications"`
+
+---
 
 ## Security
 
-- **UACLevel**: User Account Control level.
-  - Example: `"5"` (Consent for non-Windows binaries)
-- **ShowFileExtensions**: Show or hide file extensions.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableTelemetry**: Enable or disable telemetry.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableAutoPlay**: Disable AutoPlay and AutoRun.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableSMBv1**: Disable SMBv1 protocol.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableRemoteDesktop**: Disable Remote Desktop access.
-  - Options: `"TRUE"`, `"FALSE"`
-- **EnableBitlocker**: Enable or disable BitLocker encryption.
-  - Options: `"TRUE"`, `"FALSE"`
-- **BitlockerTarget**: Drive or partition for BitLocker.
-  - Example: `"C:\"`
+Control security-related features like UAC, telemetry, and remote access.
+
+- **UACLevel**: Set the User Account Control level.  
+  _Example_: `"5"` (Consent for non-Windows binaries)
+
+- **ShowFileExtensions**: Show or hide file extensions.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DisableTelemetry**: Disable telemetry data collection.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **EnableBitlocker**: Enable or disable BitLocker encryption.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **BitlockerTarget**: Specify the drive for BitLocker.  
+  _Example_: `"C:\"`
+
+---
 
 ## Services
 
-- **Microsoft-Hyper-V-All**: Enable or disable Hyper-V.
-  - Options: `"enabled"`, `"disabled"`
-- **Containers-DisposableClientVM**: Enable or disable Disposable Client VM containers.
-  - Options: `"enabled"`, `"disabled"`
-- **Microsoft-RemoteDesktopConnection**: Enable or disable Remote Desktop Connection.
-  - Options: `"enabled"`, `"disabled"`
-- **VirtualMachinePlatform**: Enable or disable Virtual Machine Platform.
-  - Options: `"enabled"`, `"disabled"`
-- **Microsoft-Windows-Subsystem-Linux**: Enable or disable WSL (Windows Subsystem for Linux).
-  - Options: `"enabled"`, `"disabled"`
-- **Containers**: Enable or disable Windows containers.
-  - Options: `"enabled"`, `"disabled"`
+Enable or disable Windows services and optional features.
+
+- **Microsoft-Hyper-V-All**: Enable or disable Hyper-V.  
+  _Options_: `"enabled"`, `"disabled"`
+
+- **VirtualMachinePlatform**: Enable or disable Virtual Machine Platform.  
+  _Options_: `"enabled"`, `"disabled"`
+
+---
 
 ## Tasks
 
-- **AutoShutdownTask**: Path or URL to the task XML file for the AutoShutdown task.
-  - Example: `"https://raw.githubusercontent.com/Graphixa/WinforgeX/main/Tasks/AutoShutdown.xml"`
-- **TaskFile2**: Path to the second task XML file.
-  - Example: `"C:\Tasks\Task2.xml"`
-- **TaskFile3**: Path to the third task XML file on a network share.
-  - Example: `"\\NETWORKSHARE\TASKS\Task3.xml"`
-- **TaskRepository**: URL to a repository (GitHub or ZIP) containing multiple task XML files.
-  - Example: `"https://github.com/Graphixa/WinforgeX/tree/main/Tasks/"`
+Import scheduled tasks from XML files or GitHub repositories.
+
+- **AutoShutdownTask**: Provide a path or URL to the task XML file.  
+  _Example_: `"https://example.com/tasks/AutoShutdown.xml"`
+
+- **TaskRepository**: Provide a URL to a GitHub repository containing task XML files.  
+  _Example_: `"https://github.com/Graphixa/WinforgeX/tree/main/Tasks/"`
+
+---
 
 ## Taskbar
 
-- **TaskbarAlignment**: Set Taskbar alignment.
-  - Options: `"Left"`, `"Center"`
-- **DisableMeetNow**: Disable the "Meet Now" icon.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableWidgets**: Disable Taskbar widgets (Weather, News, etc.).
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableTaskView**: Disable the Task View button.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DisableSearch**: Disable online search in the Taskbar.
-  - Options: `"TRUE"`, `"FALSE"`
+Customize the Taskbar features.
+
+- **TaskbarAlignment**: Set the Taskbar alignment.  
+  _Options_: `"Left"`, `"Center"`
+
+- **DisableMeetNow**: Disable the Meet Now icon.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DisableWidgets**: Disable Taskbar widgets.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+---
 
 ## Theme
 
-- **DarkMode**: Enable or disable dark mode.
-  - Options: `"TRUE"`, `"FALSE"`
-- **DesktopIconSize**: Set the size of desktop icons.
-  - Options: `"Small"`, `"Medium"`, `"Large"`
-- **TransparencyEffects**: Enable or disable transparency effects.
-  - Options: `"TRUE"`, `"FALSE"`
-- **WallpaperPath**: Path or
+Customize the system theme.
+
+- **DarkMode**: Enable or disable dark mode.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **DesktopIconSize**: Set the size of desktop icons.  
+  _Options_: `"Small"`, `"Medium"`, `"Large"`
+
+- **TransparencyEffects**: Enable or disable transparency effects.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **WallpaperPath**: Set the path or URL to the wallpaper image.  
+  _Example_: `"https://example.com/wallpaper.jpg"`
+
+- **LockScreenPath**: Set the path or URL to the lock screen image.  
+  _Example_: `"https://example.com/lockscreen.jpg"`
+
+---
+
+## Tweaks
+
+Configure miscellaneous tweaks.
+
+- **ClassicRightClickMenu**: Enable or disable the classic right-click menu in Windows.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **EnableGodMode**: Enable or disable God Mode folder on the desktop.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+---
+
+## Windows Update
+
+Configure Windows Update settings.
+
+- **NoAutoUpdate**: Disable automatic Windows updates.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **AUOptions**: Set the Windows Update behavior.  
+  _Options_:
+  - `1`: Never check for updates
+  - `2`: Check for updates, but don’t install
+  - `3`: Download updates, but don’t install
+  - `4`: Download and install updates automatically
+
+- **AutoInstallMinorUpdates**: Automatically install minor updates.  
+  _Options_: `"TRUE"`, `"FALSE"`
+
+- **ScheduledInstallDay**: Set the day for scheduled installations (1 = Sunday).  
+  _Example_: `"1"`
+
+- **ScheduledInstallTime**: Set the time for scheduled installations (24-hour format).  
+  _Example_: `"3"`
